@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדרשת מלכה (MALKA) | מוסדות עֹצֶם — רישום לאירועים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF6EE;
+      --cream-deep: #F2EADB;
+      --white: #FFFFFF;
+      --navy: #0B1D42;
+      --gold: #B99352;
+      --gold-soft: #EFE5D1;
+      --sage: #6A8A7B;
+      --sage-soft: #E9F1ED;
+      --text: #1F2937;
+      --muted: #64748B;
+      --border: #E5DEC9;
+      --danger: #C0392B;
+      --success: #1E7E53;
+      --success-bg: #E6F6EE;
+      --shadow: 0 10px 30px rgba(19, 43, 74, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(185, 147, 82, 0.11), transparent 35%),
+        radial-gradient(circle at 90% 20%, rgba(106, 138, 123, 0.11), transparent 40%),
+        var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Header */
+    .otzem-header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+    .otzem-header-inner {
+      max-width: 1140px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .otzem-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .otzem-logo-pill { background: #fff; border-radius: 10px; padding: 4px 10px; display: flex; align-items: center; }
+    .otzem-logo-pill img { height: 38px; width: auto; display: block; }
+    .otzem-brand-text strong { display: block; font-size: 16px; line-height: 1.2; }
+    .otzem-brand-text span { font-size: 11.5px; color: rgba(255,255,255,0.76); }
+    .otzem-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .otzem-nav a { color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; }
+    .otzem-nav a.active-link { color: #F3D9A4; font-weight: 700; }
+
+    .container { max-width: 820px; margin: 26px auto 56px; padding: 0 16px; }
+    .hidden { display: none !important; }
+
+    /* Sponsors Strip */
+    .sponsors-card {
+      background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 20px;
+      box-shadow: 0 6px 22px rgba(19, 43, 74, 0.06); padding: 16px 24px 14px;
+      margin-bottom: 20px; text-align: center;
+    }
+    .sponsors-label {
+      font-size: 13px; font-weight: 700; color: #8A6930; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .sponsors-label::before, .sponsors-label::after {
+      content: ""; height: 1px; width: 48px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .sponsors-card img { max-width: 100%; width: 640px; height: auto; display: block; margin: 0 auto; }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow); overflow: hidden; margin-bottom: 22px;
+      display: grid; grid-template-columns: 230px 1fr;
+    }
+    .hero-flyer { background: var(--cream-deep); min-height: 260px; }
+    .hero-flyer img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+    .hero-content { padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; }
+    .event-pill {
+      display: inline-flex; align-self: flex-start; background: var(--gold-soft); color: #7D5B22;
+      font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero-title { font-family: 'Frank Ruhl Libre', serif; font-size: 36px; line-height: 1.1; color: var(--navy); margin: 0 0 8px; }
+    .hero-subtitle { font-size: 15.5px; color: var(--muted); margin: 0 0 16px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .meta-chip { background: var(--cream); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 13.5px; color: var(--navy); font-weight: 500; }
+    .meta-chip.early { background: var(--sage-soft); border-color: #C7DCD1; color: #245941; font-weight: 600; }
+
+    /* Steps indicator */
+    .steps-bar {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-bottom: 18px; font-size: 13.5px; color: var(--muted);
+    }
+    .step-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px;
+      border-radius: 999px; background: var(--white); border: 1px solid var(--border); font-weight: 600;
+    }
+    .step-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Form Card */
+    .form-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow); padding: 28px;
+    }
+    .section-block { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px dashed var(--border); }
+    .section-block:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .section-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--navy); margin: 0 0 16px; }
+    .section-num {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff;
+      font-size: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .req { color: var(--danger); }
+    .hint { font-size: 12.5px; font-weight: 400; color: var(--muted); margin-right: 6px; }
+    .field-error { color: var(--danger); font-size: 13px; margin-top: 6px; display: none; }
+    .field-error.show { display: block; }
+
+    input[type="text"], input[type="tel"], input[type="number"], textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid #DCD4C0; border-radius: 12px;
+      font-family: inherit; font-size: 15px; color: var(--text); background: #FFFEFC;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185, 147, 82, 0.2); background: #fff; }
+    textarea { resize: vertical; min-height: 74px; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill-option { position: relative; flex: 1 1 130px; }
+    .pill-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .pill-option span {
+      display: block; text-align: center; padding: 10px 14px; border: 1.5px solid #DCD4C0;
+      border-radius: 12px; background: #FFFEFC; font-size: 14.5px; font-weight: 500;
+      color: var(--navy); cursor: pointer; transition: all 0.18s;
+    }
+    .pill-option input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
+
+    .attend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .attend-card { position: relative; cursor: pointer; }
+    .attend-card input { position: absolute; opacity: 0; }
+    .attend-box {
+      border: 2px solid #DCD4C0; border-radius: 16px; padding: 18px 16px; background: #FFFEFC;
+      transition: all 0.2s; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .attend-card input:checked + .attend-box {
+      border-color: var(--navy);
+      background: linear-gradient(180deg, #FBF8F1 0%, #FFFFFF 100%);
+      box-shadow: 0 8px 20px rgba(19, 43, 74, 0.12);
+    }
+    .attend-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .attend-title { font-size: 16.5px; font-weight: 700; color: var(--navy); }
+    .attend-sub { font-size: 13px; color: var(--muted); }
+    .attend-price { font-size: 22px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .attend-tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--gold-soft); color: #7D5B22; align-self: flex-start; }
+
+    .conditional-box {
+      margin-top: 14px; padding: 15px 18px; border-radius: 14px;
+      background: var(--cream); border: 1px solid var(--border); border-right: 4px solid var(--gold);
+    }
+
+    .summary-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, var(--navy) 0%, #1C3E67 100%);
+      color: #fff; border-radius: 18px; padding: 20px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .summary-info small { display: block; color: rgba(255,255,255,0.8); font-size: 13px; }
+    .summary-amount { font-size: 28px; font-weight: 800; color: #F3D9A4; line-height: 1.2; }
+    .submit-btn {
+      background: var(--gold); color: var(--navy); border: none; border-radius: 12px;
+      padding: 14px 26px; font-family: inherit; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: transform 0.15s, filter 0.15s; text-decoration: none; display: inline-block;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+    .submit-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+    /* Redirect Panel */
+    .redirect-panel {
+      background: var(--white); border: 2px solid var(--sage); border-radius: 22px;
+      padding: 34px 26px; text-align: center; box-shadow: var(--shadow);
+    }
+    .success-icon {
+      width: 62px; height: 62px; border-radius: 50%; background: var(--success-bg); color: var(--success);
+      font-size: 30px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .reminder-box {
+      background: var(--cream); border: 1.5px solid var(--gold); border-radius: 14px;
+      padding: 14px 18px; margin: 18px auto 22px; max-width: 480px; color: var(--navy); font-size: 15px;
+    }
+
+    .otzem-footer {
+      background: var(--navy); color: rgba(255,255,255,0.82); border-top: 3px solid var(--gold);
+      padding: 26px 20px; text-align: center; font-size: 13px;
+    }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; cursor: zoom-out;
+    }
+    .lightbox img { max-height: 92vh; max-width: 92vw; border-radius: 14px; }
+
+    @media (max-width: 760px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-flyer { max-height: 300px; }
+      .grid-2, .attend-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 20px 16px; }
+      .summary-box { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="otzem-header" id="siteHeader">
+    <div class="otzem-header-inner">
+      <a href="https://otzem.org.il/" class="otzem-brand">
+        <div class="otzem-logo-pill"><img src="otzem-logo.png" alt="לוגו מוסדות עֹצֶם" /></div>
+        <div class="otzem-brand-text">
+          <strong>מוסדות עֹצֶם</strong>
+          <span>מכינת עצם | מדרשת רינה | בית המדרש לבוגר צבא | מכינת כאייל</span>
+        </div>
+      </a>
+      <nav class="otzem-nav">
+        <a href="https://otzem.org.il/">דף הבית</a>
+        <a href="#" class="active-link">מדרשת מלכה</a>
+        <a href="https://otzem.org.il/">צור קשר</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- רצועת נותני החסות בגדול -->
+    <div class="sponsors-card">
+      <div class="sponsors-label">בשיתוף ובחסות</div>
+      <img src="sponsors-strip.png" alt="עֹצֶם • מַלְכָּה • תוכנית הדר לזוגות" />
+    </div>
+
+    <!-- כרטיס פתיחה + מודעה -->
+    <div class="hero-card">
+      <div class="hero-flyer">
+        <img src="flyer.jpg" alt="פרסום שבת זוגיות" onclick="document.getElementById('lightbox').classList.remove('hidden')" title="לחצי להגדלה" />
+      </div>
+      <div class="hero-content">
+        <span class="event-pill">✨ מדרשת מַלְכָּה (MALKA) • אירוע קרוב</span>
+        <h1 class="hero-title">שבת זוגיות תשפ"ז</h1>
+        <p class="hero-subtitle">שבת של חיזוק, מנוחה, תורה וזוגיות למשפחות אנשי הקבע והצבא.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">📅 פרשת בשלח • י"ד–ט"ו בשבט תשפ"ז</span>
+          <span class="meta-chip">🗓️ 22–23.1.2027</span>
+          <span class="meta-chip early" id="heroPriceChip">🏷️ רישום מוקדם: 200 ₪ לזוג | 100 ₪ ליחידה</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- אינדיקטור 2 שלבים פשוטים -->
+    <div class="steps-bar">
+      <span class="step-pill active" id="step1Pill">1. שאלון קצר (דקה)</span>
+      <span>←</span>
+      <span class="step-pill" id="step2Pill">2. תשלום מאובטח בעֹצֶם</span>
+    </div>
+
+    <!-- שלב 1: שאלון נקי בלי כפילויות עם women2 -->
+    <form class="form-card" id="regForm" onsubmit="handleSubmit(event)" novalidate>
+      <!-- Honeypot נגד בוטים -->
+      <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title"><span class="section-num">1</span> פרטים קצרים לזיהוי</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">שם מלא <span class="req">*</span></label>
+            <input type="text" id="fullName" required placeholder="שם פרטי ושם משפחה" />
+          </div>
+          <div class="field">
+            <label for="phone">טלפון נייד <span class="req">*</span> <span class="hint">(לוואטסאפ ושיוך לתשלום)</span></label>
+            <input type="tel" id="phone" required placeholder="050-0000000" dir="ltr" style="text-align:right;" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="city">מקום מגורים <span class="req">*</span></label>
+          <input type="text" id="city" required placeholder="עיר / יישוב" />
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title"><span class="section-num">2</span> קצת עליכם וההגעה</h2>
+
+        <div class="field">
+          <label for="husbandRole">תפקיד של בעלך? <span class="hint">(כללי / אופציונלי — למשל: מ"פ, קצין אג"ם, רמ"ד)</span></label>
+          <input type="text" id="husbandRole" placeholder="ניתן לכתוב באופן כללי" />
+        </div>
+
+        <div class="field">
+          <label>כמה זמן כבר נמצאים בצבא? <span class="req">*</span></label>
+          <div class="pill-group">
+            <label class="pill-option"><input type="radio" name="tenure" value="עד שנתיים" required /><span>עד שנתיים</span></label>
+            <label class="pill-option"><input type="radio" name="tenure" value="2–5 שנים" /><span>2–5 שנים</span></label>
+            <label class="pill-option"><input type="radio" name="tenure" value="5–10 שנים" /><span>5–10 שנים</span></label>
+            <label class="pill-option"><input type="radio" name="tenure" value="מעל 10 שנים" /><span>מעל 10 שנים</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>יש ילדים? <span class="req">*</span></label>
+          <div class="pill-group" style="max-width: 340px;">
+            <label class="pill-option"><input type="radio" name="hasKids" value="כן" required onchange="toggleKids(true)" /><span>כן</span></label>
+            <label class="pill-option"><input type="radio" name="hasKids" value="לא" onchange="toggleKids(false)" /><span>לא</span></label>
+          </div>
+          <div class="conditional-box hidden" id="kidsCountBox">
+            <label for="kidsCount">כמה ילדים? <span class="req">*</span></label>
+            <input type="number" id="kidsCount" min="1" max="18" placeholder="הזיני מספר ילדים" style="max-width: 220px;" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>תגיעי לבד או עם בעלך? <span class="req">*</span></label>
+          <div class="attend-grid">
+            <label class="attend-card">
+              <input type="radio" name="attendance" value="עם בעלי" checked onchange="updatePricingUI()" />
+              <div class="attend-box">
+                <div class="attend-top">
+                  <div>
+                    <div class="attend-title">מגיעה עם בעלי</div>
+                    <div class="attend-sub">רישום זוגי מלא לשבת</div>
+                  </div>
+                  <div class="attend-price" id="couplePriceLabel">200 ₪</div>
+                </div>
+                <span class="attend-tag" id="coupleTag">רישום מוקדם</span>
+              </div>
+            </label>
+            <label class="attend-card">
+              <input type="radio" name="attendance" value="לבד" onchange="updatePricingUI()" />
+              <div class="attend-box">
+                <div class="attend-top">
+                  <div>
+                    <div class="attend-title">מגיעה לבד</div>
+                    <div class="attend-sub">למי שבעלה לא יכול להגיע</div>
+                  </div>
+                  <div class="attend-price" id="soloPriceLabel">100 ₪</div>
+                </div>
+                <span class="attend-tag" id="soloTag">חצי מחיר • רישום מוקדם</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="conditional-box" id="husbandNameBox">
+            <label for="husbandName">שם הבעל <span class="hint">(אופציונלי — לשיבוץ בחדר ותגי שם)</span></label>
+            <input type="text" id="husbandName" placeholder="שם פרטי של בעלך" style="max-width: 300px;" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">רגישויות למזון / הערות מיוחדות <span class="hint">(אופציונלי)</span></label>
+          <textarea id="notes" placeholder="למשל: צליאק, צמחונות, בקשת חדר ליד חברה..."></textarea>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-info">
+            <small id="summaryDesc">רישום זוגי (עם בעלי) • רישום מוקדם</small>
+            <div class="summary-amount" id="summaryAmount">200 ₪</div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">שליחה ומעבר לתשלום ←</button>
+        </div>
+        <div id="formErrorBanner" class="field-error" style="text-align:center;font-size:14px;"></div>
+      </div>
+    </form>
+
+    <!-- שלב 2: מעבר אוטומטי לדף התשלום של עֹצֶם (women2) -->
+    <div class="redirect-panel hidden" id="redirectPanel">
+      <div class="success-icon">✓</div>
+      <h2 style="margin:0 0 6px;color:var(--navy);font-family:'Frank Ruhl Libre',serif;font-size:28px;">הפרטים נשמרו בהצלחה!</h2>
+      <p style="margin:0;color:var(--muted);">מעביר אותך עכשיו להשלמת התשלום באתר מוסדות עֹצֶם...</p>
+      <div class="reminder-box" id="paymentReminder"></div>
+      <a href="https://otzem.org.il/women2/" target="_top" id="goToPayBtn" class="submit-btn">למעבר מיידי לתשלום ←</a>
+      <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted);" id="countdownText">מועברת אוטומטית בעוד 3 שניות...</p>
+    </div>
+  </main>
+
+  <footer class="otzem-footer" id="siteFooter">
+    © כל הזכויות שמורות למוסדות עֹצֶם • מדרשת מַלְכָּה
+  </footer>
+
+  <div class="lightbox hidden" id="lightbox" onclick="this.classList.add('hidden')">
+    <img src="flyer.jpg" alt="מודעת שבת זוגיות" />
+  </div>
+
+  <script>
+    const CONFIG = {
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwHt_1HinBiiIbyVVPKK5bhgmrFqpfDLpml2ytm3cZq4LpmNUIgUWIoOvCUFSbB7Q9xAg/exec",
+      PAYMENT_URL: "https://otzem.org.il/women2/",
+      EARLY_BIRD_UNTIL: "2027-01-05T23:59:59+02:00",
+      PRICES: {
+        early:   { couple: 200, solo: 100 },
+        regular: { couple: 250, solo: 125 }
+      },
+      EMBEDDED_IN_OTZEM_WP: (function () { try { return window.self !== window.top; } catch (e) { return true; } })()
+    };
+
+    function isEarlyBird() {
+      return new Date() <= new Date(CONFIG.EARLY_BIRD_UNTIL);
+    }
+
+    function updatePricingUI() {
+      const early = isEarlyBird();
+      const tier = early ? CONFIG.PRICES.early : CONFIG.PRICES.regular;
+      const tierLabel = early ? "רישום מוקדם" : "רישום רגיל";
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const isCouple = attendance === "עם בעלי";
+
+      document.getElementById("couplePriceLabel").textContent = tier.couple + " ₪";
+      document.getElementById("soloPriceLabel").textContent = tier.solo + " ₪";
+      document.getElementById("coupleTag").textContent = tierLabel;
+      document.getElementById("soloTag").textContent = "חצי מחיר • " + tierLabel;
+      document.getElementById("heroPriceChip").textContent = `🏷️ ${tierLabel}: ${tier.couple} ₪ לזוג | ${tier.solo} ₪ ליחידה`;
+
+      document.getElementById("husbandNameBox").classList.toggle("hidden", !isCouple);
+      const amount = isCouple ? tier.couple : tier.solo;
+      document.getElementById("summaryDesc").textContent = `${isCouple ? "רישום זוגי (עם בעלי)" : "רישום ליחידה (לבד)"} • ${tierLabel}`;
+      document.getElementById("summaryAmount").textContent = `${amount} ₪`;
+    }
+
+    function toggleKids(show) {
+      const box = document.getElementById("kidsCountBox");
+      const input = document.getElementById("kidsCount");
+      box.classList.toggle("hidden", !show);
+      input.required = show;
+      if (!show) input.value = "";
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("formErrorBanner");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById("formErrorBanner").classList.remove("show");
+
+      const form = document.getElementById("regForm");
+      if (!form.reportValidity()) return;
+
+      const payload = {
+        website: document.getElementById("website").value,
+        fullName: document.getElementById("fullName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        husbandRole: document.getElementById("husbandRole").value.trim(),
+        tenure: document.querySelector('input[name="tenure"]:checked').value,
+        hasKids: document.querySelector('input[name="hasKids"]:checked').value,
+        kidsCount: document.getElementById("kidsCount").value || "0",
+        attendance: document.querySelector('input[name="attendance"]:checked').value,
+        husbandName: document.getElementById("husbandName").value.trim(),
+        notes: document.getElementById("notes").value.trim()
+      };
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "שומר פרטים...";
+
+      try {
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error || "אירעה שגיאה בשמירת הפרטים");
+
+        proceedToPayment(result);
+      } catch (err) {
+        showError(err.message || "לא הצלחנו לשמור את הפרטים. נא לנסות שוב.");
+        btn.disabled = false;
+        btn.textContent = "שליחה ומעבר לתשלום ←";
+      }
+    }
+
+    function proceedToPayment(result) {
+      const payUrl = result.redirectUrl || CONFIG.PAYMENT_URL;
+      const isCouple = result.attendance === "עם בעלי";
+      const trackText = isCouple ? "שבת זוגיות — זוג" : "שבת זוגיות — יחידה (לבד)";
+
+      document.getElementById("regForm").classList.add("hidden");
+      document.getElementById("redirectPanel").classList.remove("hidden");
+      document.getElementById("step1Pill").classList.remove("active");
+      document.getElementById("step2Pill").classList.add("active");
+
+      document.getElementById("paymentReminder").innerHTML =
+        `בדף התשלום שייפתח, נא לבחור ברשימה:<br><strong>${trackText} — ${result.amount} ₪</strong> (${result.tierLabel})`;
+      document.getElementById("goToPayBtn").href = payUrl;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      let sec = 3;
+      const countdownEl = document.getElementById("countdownText");
+      const timer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(timer);
+          countdownEl.textContent = "פותח את דף התשלום...";
+          try { window.top.location.href = payUrl; } catch (e) { window.location.href = payUrl; }
+        } else {
+          countdownEl.textContent = `מועברת אוטומטית בעוד ${sec} שניות...`;
+        }
+      }, 1000);
+    }
+
+    // משיכת תמחור עדכני מהשרת (מקור אמת יחיד)
+    async function syncConfig() {
+      try {
+        const r = await fetch(`${CONFIG.APPS_SCRIPT_URL}?action=config`);
+        const cfg = await r.json();
+        if (cfg.ok && cfg.prices && cfg.earlyBirdUntil) {
+          CONFIG.EARLY_BIRD_UNTIL = cfg.earlyBirdUntil;
+          CONFIG.PRICES = cfg.prices;
+          if (cfg.paymentUrl) CONFIG.PAYMENT_URL = cfg.paymentUrl;
+          updatePricingUI();
+        }
+      } catch (e) {}
+    }
+
+    if (CONFIG.EMBEDDED_IN_OTZEM_WP) {
+      document.getElementById("siteHeader").classList.add("hidden");
+      document.getElementById("siteFooter").classList.add("hidden");
+    }
+    updatePricingUI();
+    syncConfig();
+  </script>
+</body>
+</html>
