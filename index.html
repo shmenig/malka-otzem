@@ -164,6 +164,17 @@
       margin-top: 14px; padding: 15px 18px; border-radius: 14px;
       background: var(--cream); border: 1px solid var(--border); border-right: 4px solid var(--gold);
     }
+    .kids-notices {
+      margin-top: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .kids-notice-item {
+      background: #FFFFFF; border: 1px solid #E2D5B8; border-right: 3px solid var(--sage);
+      border-radius: 10px; padding: 9px 13px; font-size: 14px; color: var(--navy); font-weight: 500;
+    }
+    .guests-banner {
+      background: var(--cream); border: 1px solid var(--border); border-right: 3px solid var(--gold);
+      border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; font-size: 14px; color: var(--navy);
+    }
 
     .summary-box {
       margin-top: 22px;
@@ -249,7 +260,9 @@
         <span class="event-pill">✨ מדרשת מַלְכָּה • אירוע קרוב</span>
         <h1 class="hero-title">שבת זוגיות תשפ"ז</h1>
         <p class="hero-subtitle">שבת של חיזוק, מנוחה, תורה וזוגיות למשפחות אנשי הקבע והצבא.</p>
+        <div class="guests-banner"><strong>אורחי השבת:</strong> הרב גבע והרבנית דינה ראפ</div>
         <div class="hero-meta">
+          <span class="meta-chip">📍 מכינת עצם, נווה</span>
           <span class="meta-chip">📅 פרשת בשלח • י"ד–ט"ו בשבט תשפ"ז</span>
           <span class="meta-chip">🗓️ 22–23.1.2027</span>
           <span class="meta-chip early" id="heroPriceChip">🏷️ רישום מוקדם: 200 ₪ לזוג | 100 ₪ ליחידה</span>
@@ -316,6 +329,10 @@
           <div class="conditional-box hidden" id="kidsCountBox">
             <label for="kidsCount">כמה ילדים? <span class="req">*</span></label>
             <input type="number" id="kidsCount" min="1" max="18" placeholder="הזיני מספר ילדים" style="max-width: 220px;" />
+            <div class="kids-notices">
+              <div class="kids-notice-item">🧸 <strong>שימי לב:</strong> יהיה בייביסיטר במהלך השבת.</div>
+              <div class="kids-notice-item">🛏️ <strong>לתשומת ליבך:</strong> יש להביא לול באופן עצמאי.</div>
+            </div>
           </div>
         </div>
 
