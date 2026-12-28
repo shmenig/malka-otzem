@@ -485,7 +485,7 @@
     function proceedToPayment(result) {
       const payUrl = result.redirectUrl || CONFIG.PAYMENT_URL;
       const isCouple = result.attendance === "עם בעלי";
-      const trackText = isCouple ? "שבת זוגיות — זוג" : "שבת זוגיות — יחידה (לבד)";
+      const trackText = isCouple ? "שבת זוגית - לזוג" : "שבת זוגית - ליחיד";
 
       document.getElementById("regForm").classList.add("hidden");
       document.getElementById("redirectPanel").classList.remove("hidden");
